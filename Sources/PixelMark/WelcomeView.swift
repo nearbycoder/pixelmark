@@ -10,6 +10,9 @@ final class WelcomeWindowController {
         if window == nil {
             let hosting = NSHostingController(rootView: WelcomeView(onFinish: { [weak self] in self?.finish() }))
             hosting.sizingOptions = [.preferredContentSize]
+            // With .fullSizeContentView, tracking the titlebar safe area loops resizing
+            // (frame change -> safe area change -> new constraints) and AppKit aborts.
+            hosting.safeAreaRegions = []
             let window = NSWindow(contentViewController: hosting)
             window.styleMask = [.titled, .closable, .fullSizeContentView]
             window.titlebarAppearsTransparent = true
